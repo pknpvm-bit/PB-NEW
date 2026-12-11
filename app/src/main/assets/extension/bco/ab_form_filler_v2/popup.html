@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A/B Form Filler</title>
+<style>
+body{font:14px Arial,sans-serif;width:330px;padding:14px;color:#222}h2{font-size:18px;margin:0 0 8px}
+p{font-size:12px;line-height:1.45;color:#555}.btn{width:100%;padding:10px;margin:7px 0 0;border:0;border-radius:7px;background:#1769aa;color:white;font-weight:700;cursor:pointer}
+.secondary{background:#555}#status{margin-top:10px;white-space:pre-wrap;font-size:12px;line-height:1.45}
+label{display:block;margin:9px 0 4px;font-weight:600}.g{padding:8px;margin:8px 0;border:1px solid #bbb;border-radius:10px}.g b{display:block;font-size:12px}.q{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.q label{margin:4px 0;text-align:center}.g a{font-size:12px;color:#c0392b;cursor:pointer}
+select{width:100%;padding:8px}input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #bbb;border-radius:6px}
+</style>  <link rel="stylesheet" href="../../bsp-modern.css">
+  <script src="../../bsp-theme.js"></script>
+</head><body>
+<h2>A–D Form Filler</h2>
+<p>Finds every student and every box on the page by itself. It fills only and never submits.</p>
+<label for="mode">Filling rule</label>
+<select id="mode"><option value="old">Original rule (A and B)</option><option value="custom">My own rule</option></select>
+<p id="oldHelp">Out of 11 boxes: students 1–10 get 2 B, 11–20 get 3 B, and so on. The rest are A. More or fewer boxes keep the same ratio.</p>
+<div id="custom" hidden>
+<label for="size">Students in one group</label><input id="size" type="number" min="1" inputmode="numeric">
+<p>Enter how many A, B, C, D each student in a group gets. Leave 0 for a letter you don’t want. If the totals differ from the number of boxes, the same ratio is used.</p>
+<div id="groups"></div>
+<button class="btn secondary" id="addGroup">Add another group</button>
+<label for="after">After the last group</label>
+<select id="after"><option value="repeat">Start again from group 1</option><option value="last">Keep using the last group</option></select>
+</div>
+<button class="btn" id="detect">Check students and boxes</button>
+<button class="btn" id="fill">Auto fill</button>
+<button class="btn" id="manualMode" data-on="0" style="background:#1769aa">Manual A/B/C/D Mode: OFF (tap to turn on)</button>
+<button class="btn secondary" id="manualToggle">Manual selector settings</button>
+<div id="manual" hidden>
+<label for="row">One person's form/row selector</label><input id="row" placeholder=".person-row">
+<label for="fields">Text box selector inside each row</label><input id="fields" placeholder="input[type='text']">
+<button class="btn secondary" id="save">Save selectors</button>
+</div>
+<div id="status">Open the BCO marks page, then tap Auto fill.</div>
+<script src="popup.js"></script></body></html>
